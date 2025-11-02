@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Smeghead\SnipBase64Like\SnipBase64Like;
+use Smeghead\SnipBase64Like\Snipper;
 
-final class SnipBase64LikeTest extends TestCase
+final class SnipperTest extends TestCase
 {
     public function testSnipsLongBase64String(): void
     {
         $payload = str_repeat('0123456789', 32); // 320 bytes
         $base64 = base64_encode($payload);
 
-        $sut = new SnipBase64Like(minLength: 50, previewLength: 12);
+        $sut = new Snipper(minLength: 50, previewLength: 12);
 
         $masked = $sut->snip($base64);
 
@@ -27,16 +27,16 @@ final class SnipBase64LikeTest extends TestCase
         $payload = 'short payload';
         $base64 = base64_encode($payload);
 
-        $sut = new SnipBase64Like(minLength: strlen($base64) + 1, previewLength: 12);
+        $sut = new Snipper(minLength: strlen($base64) + 1, previewLength: 12);
 
         $this->assertSame($base64, $sut->snip($base64));
     }
 
     public function testKeepsNonBase64StringIntact(): void
     {
-    $sut = new SnipBase64Like(minLength: 10);
+        $sut = new Snipper(minLength: 10);
 
-    $input = str_repeat('not-base64!#', 50);
+        $input = str_repeat('not-base64!#', 50);
 
         $this->assertSame($input, $sut->snip($input));
     }
@@ -46,7 +46,7 @@ final class SnipBase64LikeTest extends TestCase
         $binary = str_repeat('foo', 200);
         $base64 = base64_encode($binary);
 
-        $sut = new SnipBase64Like(minLength: 50, previewLength: 8);
+        $sut = new Snipper(minLength: 50, previewLength: 8);
 
         $sanitized = $sut->snip([
             'id' => 1,
@@ -68,7 +68,7 @@ final class SnipBase64LikeTest extends TestCase
         $base64 = base64_encode($binary);
         $expectedPreview = substr($base64, 0, 10);
 
-        $sut = new SnipBase64Like(minLength: 50, previewLength: 10);
+        $sut = new Snipper(minLength: 50, previewLength: 10);
 
         $payload = new class($base64) implements \JsonSerializable {
             public function __construct(private string $content) {}
@@ -95,7 +95,7 @@ final class SnipBase64LikeTest extends TestCase
         $binary = random_bytes(90);
         $base64 = base64_encode($binary);
 
-        $sut = new SnipBase64Like(minLength: 40, previewLength: 6);
+        $sut = new Snipper(minLength: 40, previewLength: 6);
 
         $stringable = new class($base64) {
             public function __construct(private string $content) {}

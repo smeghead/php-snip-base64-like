@@ -23,14 +23,14 @@ In one of our production projects we forward detailed API interaction logs to op
 composer require smeghead/php-snip-base64-like
 ```
 
-The package provides an autoloadable `Smeghead\SnipBase64Like\SnipBase64Like` class.
+The package provides an autoloadable `Smeghead\SnipBase64Like\Snipper` class.
 
 ## Quick Start
 
 ```php
-use Smeghead\SnipBase64Like\SnipBase64Like;
+use Smeghead\SnipBase64Like\Snipper;
 
-$snipper = new SnipBase64Like(
+$snipper = new Snipper(
     minLength: 256,            // base64 strings shorter than this are kept
     previewLength: 100         // keep 100 leading characters from the base64 blob
 );
